@@ -1,0 +1,726 @@
+/* General Setup */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth; /* Makes clicking nav links scroll smoothly */
+}
+
+body {
+    background-color: #0b0c10; /* Deep dark space background */
+    color: #c5c6c7;
+    font-family: 'Rajdhani', sans-serif;
+}
+
+/* Top Links (Enquire / Report) */
+.top-links {
+    position: absolute;
+    top: 15px;
+    left: 20px;
+    z-index: 10;
+}
+.top-links a {
+    color: #45a29e;
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 1.1rem;
+    transition: color 0.3s ease;
+}
+.top-links a:hover {
+    color: #66fcf1; /* Neon glow on hover */
+}
+
+/* Hero Section (The Top Image & Timer) */
+.hero {
+    position: relative;
+    height: 100vh; /* Takes up the full height of the screen */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    /* UPDATE THIS URL with your actual college image link later */
+    background-image: url('https://images.unsplash.com/photo-1541339907198-e08756dedf3f?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80');
+    background-size: cover;
+    background-position: center;
+}
+
+.hero-overlay {
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: rgba(11, 12, 16, 0.85); /* Dark overlay so text pops */
+    z-index: 1;
+}
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+    padding: 20px;
+}
+
+/* Typography */
+.college-name {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 3rem;
+    color: #66fcf1;
+    text-shadow: 0 0 10px rgba(102, 252, 241, 0.5);
+    margin-bottom: 10px;
+}
+
+.location-link {
+    display: block;
+    color: #c5c6c7;
+    text-decoration: none;
+    font-size: 1.2rem;
+    margin-bottom: 15px;
+}
+.location-link:hover {
+    text-decoration: underline;
+}
+
+.dept-name {
+    font-size: 2rem;
+    color: #ffffff;
+    margin-bottom: 5px; /* We changed this to 5px so it sits closer! */
+    letter-spacing: 2px;
+}
+
+.presents-text {
+    font-size: 0.8rem; 
+    color: #c5c6c7;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    margin-bottom: 5px;
+}
+
+/* Ancient Alien Tech / Poneglyph Effect */
+.sci-phy-title {
+    font-family: 'Wallpoet', 'Orbitron', sans-serif; /* Rugged, carved monolithic look */
+    font-size: 6.5rem; /* Massive, grand scale */
+    color: #0b0c10; /* Dark core, making it look hollowed out or carved into stone */
+    text-transform: uppercase;
+    letter-spacing: 15px;
+    margin-bottom: 40px;
+
+    /* The magical glowing outline effect */
+    -webkit-text-stroke: 3px #66fcf1;
+    text-shadow: 0 0 20px rgba(102, 252, 241, 0.8), 
+                 0 0 40px rgba(69, 162, 158, 0.6), 
+                 0 0 80px rgba(69, 162, 158, 0.4);
+}
+
+/* Timer Styling */
+
+/* Timer Styling */
+.timer {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    font-family: 'Orbitron', sans-serif;
+}
+
+.time-box {
+    background: rgba(69, 162, 158, 0.1);
+    border: 1px solid #45a29e;
+    padding: 15px 25px;
+    border-radius: 8px;
+    min-width: 100px;
+    box-shadow: 0 0 15px rgba(69, 162, 158, 0.2);
+}
+
+.time-box span {
+    display: block;
+    font-size: 3rem;
+    color: #66fcf1;
+}
+
+.time-box .label {
+    font-size: 1rem;
+    color: #c5c6c7;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+/* Sticky Navigation */
+.sticky-nav {
+    position: sticky;
+    top: 0;
+    background: #1f2833;
+    padding: 15px 0;
+    text-align: center;
+    z-index: 100;
+    border-bottom: 2px solid #45a29e;
+}
+
+.sticky-nav a {
+    color: #ffffff;
+    text-decoration: none;
+    margin: 0 20px;
+    font-size: 1.2rem;
+    font-family: 'Orbitron', sans-serif;
+    transition: color 0.3s;
+}
+
+.sticky-nav a:hover {
+    color: #66fcf1;
+}
+.deadline-info {
+    margin-top: 20px;
+    font-family: 'Rajdhani', sans-serif;
+    color: #45a29e;
+    font-size: 1.1rem;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+.deadline-info p {
+    margin: 5px 0;
+}
+
+/* Style for when a button is "Dead" */
+.btn-disabled {
+    pointer-events: none !important;
+    opacity: 0.2 !important;
+    filter: grayscale(1);
+    box-shadow: none !important;
+}
+
+.msg-expired {
+    color: #ff4d4d !important;
+    text-decoration: line-through;
+}
+
+/* Content Sections */
+/* About Section Panels */
+.about-container {
+    display: flex;
+    flex-wrap: wrap; /* Allows stacking on small mobile screens */
+    justify-content: center;
+    gap: 40px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.about-box {
+    background: rgba(31, 40, 51, 0.6); /* Dark futuristic card background */
+    border-left: 4px solid #45a29e; /* Cool accent line on the left */
+    padding: 30px;
+    border-radius: 5px;
+    flex: 1; /* Makes both boxes equal width */
+    min-width: 300px; /* Ensures they don't get too thin on phones */
+    text-align: left;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.5);
+    transition: transform 0.3s ease, border-left-color 0.3s ease;
+}
+
+/* Hover effect for interactivity */
+.about-box:hover {
+    transform: translateY(-5px); /* Slightly lifts the box */
+    border-left-color: #66fcf1; /* Accent line glows brighter */
+}
+
+.about-box h2 {
+    font-size: 2rem;
+    margin-bottom: 20px;
+    text-align: left; 
+}
+
+.about-box p {
+    font-size: 1.1rem;
+    line-height: 1.8;
+    color: #c5c6c7;
+}
+/* Events Grid */
+.events-grid {
+    display: grid;
+    /* This automatically makes it responsive for phones and laptops! */
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 30px;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+/* Event Thumbnails */
+.event-card {
+    background: #1f2833;
+    border: 2px solid #45a29e;
+    border-radius: 10px;
+    padding: 40px 20px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 0 10px rgba(69, 162, 158, 0.2);
+}
+
+.event-card:hover {
+    transform: scale(1.05); /* Slight pop out effect */
+    border-color: #66fcf1;
+    box-shadow: 0 0 20px rgba(102, 252, 241, 0.6), 0 0 40px rgba(102, 252, 241, 0.2);
+}
+
+.event-card h3 {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 1.8rem;
+    color: #ffffff;
+    margin-bottom: 10px;
+}
+
+.event-card p {
+    color: #45a29e;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+/* Modal (Pop-up) Styles */
+.modal {
+    display: none; /* Hidden by default until clicked */
+    position: fixed;
+    z-index: 1000; /* Stays on top of everything */
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(11, 12, 16, 0.9); /* Dark backdrop */
+    backdrop-filter: blur(5px);
+}
+
+.modal-content {
+    background-color: #1a1a1d;
+    border: 2px solid #45a29e;
+    border-radius: 10px;
+    margin: 10% auto;
+    padding: 40px;
+    width: 80%;
+    max-width: 600px;
+    box-shadow: 0 0 30px rgba(102, 252, 241, 0.3);
+    position: relative;
+    text-align: left;
+}
+
+.close-btn {
+    color: #45a29e;
+    position: absolute;
+    top: 15px;
+    right: 25px;
+    font-size: 2.5rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: color 0.3s;
+}
+
+.close-btn:hover { color: #66fcf1; }
+
+.modal-content h2 {
+    font-family: 'Orbitron', sans-serif;
+    color: #66fcf1;
+    margin-bottom: 10px;
+    font-size: 2.2rem;
+}
+
+.badge {
+    display: inline-block;
+    background: #45a29e;
+    color: #0b0c10;
+    padding: 5px 10px;
+    border-radius: 5px;
+    font-weight: bold;
+    margin-bottom: 20px;
+}
+
+.instructions {
+    color: #c5c6c7;
+    line-height: 1.6;
+    margin-bottom: 30px;
+    background: rgba(31, 40, 51, 0.5);
+    padding: 20px;
+    border-left: 3px solid #45a29e;
+}
+.instructions ul { margin-left: 20px; margin-top: 10px; }
+
+/* Checkbox & Glowing Button */
+.agreement-section { text-align: center; }
+
+.checkbox-container {
+    display: block;
+    color: #ffffff;
+    font-size: 1.1rem;
+    margin-bottom: 25px;
+    cursor: pointer;
+}
+
+.checkbox-container input {
+    margin-right: 10px;
+    transform: scale(1.3);
+    accent-color: #66fcf1;
+}
+
+.register-btn {
+    display: inline-block;
+    padding: 15px 40px;
+    font-family: 'Orbitron', sans-serif;
+    font-size: 1.2rem;
+    text-decoration: none;
+    color: #0b0c10;
+    background-color: #45a29e;
+    border-radius: 5px;
+    transition: all 0.3s ease;
+
+    /* Disabled State by default */
+    pointer-events: none; 
+    opacity: 0.3; 
+}
+
+/* The Glowing Active State applied by JavaScript */
+.register-btn.active {
+    pointer-events: auto;
+    opacity: 1;
+    background-color: #66fcf1;
+    box-shadow: 0 0 15px #66fcf1, 0 0 30px #45a29e;
+}
+.register-btn.active:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 25px #66fcf1, 0 0 50px #45a29e;
+}
+/* --- Food Zone Styles --- */
+.menu-card {
+    background: rgba(31, 40, 51, 0.8);
+    /* A warm, food-friendly dashed border like a classic menu */
+    border: 2px dashed #f39c12; 
+    border-radius: 15px;
+    max-width: 600px;
+    margin: 0 auto;
+    padding: 40px;
+    box-shadow: 0 0 20px rgba(243, 156, 18, 0.1);
+}
+
+.menu-list {
+    list-style: none;
+    padding: 0;
+    margin-bottom: 40px;
+    text-align: left;
+}
+
+.menu-list li {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 24px; /* Exactly as requested! */
+    font-family: 'Rajdhani', sans-serif;
+    font-weight: 700;
+    color: #ffffff;
+    margin-bottom: 20px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid rgba(243, 156, 18, 0.3);
+    transition: transform 0.3s ease, color 0.3s ease;
+    cursor: default;
+}
+
+/* Makes the food pop out when you hover over it */
+.menu-list li:hover {
+    transform: scale(1.05);
+    color: #f39c12;
+}
+
+.food-price {
+    color: #f39c12;
+    font-family: 'Orbitron', sans-serif;
+}
+
+/* The Glowing Order Button */
+.order-btn {
+    display: inline-block;
+    padding: 15px 40px;
+    font-family: 'Orbitron', sans-serif;
+    font-size: 1.5rem;
+    text-decoration: none;
+    color: #0b0c10;
+    background-color: #f39c12;
+    border-radius: 8px;
+    font-weight: bold;
+    transition: all 0.3s ease;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    /* A massive, warm, fiery glow */
+    box-shadow: 0 0 15px #f39c12, 0 0 30px #e67e22;
+}
+
+.order-btn:hover {
+    transform: scale(1.08);
+    background-color: #f1c40f;
+    box-shadow: 0 0 25px #f39c12, 0 0 50px #e67e22, 0 0 80px #d35400;
+}
+/* --- Gallery Section Styles --- */
+.gallery-intro {
+    color: #c5c6c7;
+    font-size: 1.2rem;
+    margin-bottom: 40px;
+    max-width: 800px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.gallery-collage {
+    display: grid;
+    /* A 4-column grid that is responsive */
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    grid-auto-rows: 200px; /* Base height for rows */
+    gap: 15px;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+.gallery-item {
+    position: relative;
+    overflow: hidden;
+    border-radius: 10px;
+    border: 2px solid transparent; /* Invisible border by default */
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+}
+
+/* Specific item spans for a collage effect */
+.item-1 { grid-column: span 2; grid-row: span 2; } /* Large item */
+.item-2 { grid-row: span 2; } /* Tall item */
+.item-5 { grid-column: span 2; } /* Wide item */
+.item-8 { grid-row: span 2; } /* Tall item */
+.item-11 { grid-column: span 2; } /* Wide item for the new batch */
+.item-13 { grid-row: span 2; } /* Tall item to finish strong */
+
+/* Ensure images fill their containers properly */
+.gallery-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* Crops the image to fill the space without distortion */
+    transition: transform 0.5s ease;
+}
+
+/* Hover Effects */
+.gallery-item:hover {
+    border-color: #66fcf1; /* Neon glow border */
+    box-shadow: 0 0 20px rgba(102, 252, 241, 0.5);
+    z-index: 1; /* Brings the hovered item to the front */
+}
+
+.gallery-item:hover img {
+    transform: scale(1.1); /* Subtle zoom effect */
+}
+
+/* Responsive adjustments for smaller screens */
+@media (max-width: 768px) {
+    .gallery-collage {
+        grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+        grid-auto-rows: 150px;
+    }
+    /* On small screens, reset spans for a simpler grid so it doesn't break */
+    .item-1, .item-2, .item-5, .item-8, .item-11, .item-13 {
+        grid-column: span 1;
+        grid-row: span 1;
+    }
+}
+/* --- Guest Section Styles --- */
+.guest-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 50px;
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+.guest-tier {
+    text-align: center;
+    width: 100%;
+}
+
+.guest-label {
+    display: block;
+    font-family: 'Rajdhani', sans-serif;
+    color: #c5c6c7;
+    font-size: 1.2rem;
+    text-transform: uppercase;
+    letter-spacing: 5px;
+    margin-bottom: 10px;
+}
+
+/* Tier 1: Special Guest (Grand & Golden) */
+.name-grand {
+    font-family: 'Wallpoet', 'Orbitron', sans-serif;
+    font-size: 5rem;
+    color: #fff;
+    text-transform: uppercase;
+    letter-spacing: 8px;
+    /* Massive golden/fire glow */
+    text-shadow: 0 0 20px #f39c12, 0 0 40px #e67e22, 0 0 80px #d35400;
+    transition: transform 0.3s ease;
+}
+.name-grand:hover {
+    transform: scale(1.05);
+}
+
+/* Tier 2: Chief Guest (Prominent & Cyan) */
+.name-glorious {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 3.5rem;
+    color: #e0fbfc;
+    text-transform: uppercase;
+    letter-spacing: 5px;
+    /* Strong cyan glow, slightly less intense than Tier 1 */
+    text-shadow: 0 0 15px #66fcf1, 0 0 30px #45a29e;
+}
+
+/* Tier 3: Other Guests Grid */
+.guest-grid-small {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 20px;
+    margin-top: 20px;
+}
+
+.guest-card-small {
+    background: rgba(31, 40, 51, 0.6);
+    border: 1px solid #45a29e;
+    padding: 20px 30px;
+    border-radius: 8px;
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: #ffffff;
+    transition: all 0.3s ease;
+    min-width: 200px;
+}
+
+.guest-card-small:hover {
+    background: #1f2833;
+    border-color: #66fcf1;
+    color: #66fcf1;
+    box-shadow: 0 0 15px rgba(102, 252, 241, 0.3);
+    transform: translateY(-5px);
+}
+
+/* Responsive tweaks for phones */
+@media (max-width: 768px) {
+    .name-grand { font-size: 3rem; }
+    .name-glorious { font-size: 2.2rem; }
+    .guest-card-small { font-size: 1.4rem; padding: 15px 20px; }
+}
+/* --- Organizers Section Styles --- */
+.organizers-list {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 15px;
+    max-width: 600px;
+    margin: 0 auto;
+    margin-top: 30px;
+}
+
+.organizer-card {
+    background: rgba(31, 40, 51, 0.4);
+    /* A slick, techy border on the left side */
+    border-left: 4px solid #45a29e; 
+    width: 100%;
+    padding: 20px;
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 1.5rem;
+    color: #ffffff;
+    font-weight: bold;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+    text-align: left;
+    padding-left: 30px;
+}
+
+/* Slide-out hover effect */
+.organizer-card:hover {
+    background: #1f2833;
+    border-left-color: #66fcf1;
+    color: #66fcf1;
+    transform: translateX(10px); /* Makes the card slide slightly right */
+    box-shadow: -5px 5px 15px rgba(102, 252, 241, 0.2);
+}
+
+/* --- Footer Styles --- */
+.site-footer {
+    background: #0b0c10;
+    padding: 60px 20px 20px 20px;
+    text-align: center;
+    border-top: 2px solid #45a29e;
+    box-shadow: 0 -5px 20px rgba(69, 162, 158, 0.2);
+    margin-top: 50px;
+}
+
+.footer-title {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 2.2rem;
+    color: #66fcf1;
+    margin-bottom: 40px;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+}
+
+.contact-grid {
+    display: flex;
+    flex-wrap: wrap; /* Allows it to stack on mobile */
+    justify-content: center;
+    gap: 40px;
+    margin-bottom: 50px;
+}
+
+.contact-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    max-width: 250px;
+}
+
+.contact-item .icon {
+    font-size: 2.5rem;
+    margin-bottom: 15px;
+    filter: drop-shadow(0 0 5px #66fcf1); /* Makes the emojis glow! */
+}
+
+.contact-item p {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 1.2rem;
+    color: #c5c6c7;
+    line-height: 1.6;
+}
+
+.footer-bottom {
+    border-top: 1px solid #1f2833;
+    padding-top: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 15px;
+}
+
+.footer-bottom p {
+    color: #45a29e;
+    font-size: 1rem;
+    font-family: 'Rajdhani', sans-serif;
+}
+
+/* The glowing console button */
+.back-to-top {
+    display: inline-block;
+    padding: 10px 20px;
+    background: rgba(31, 40, 51, 0.6);
+    border: 1px solid #45a29e;
+    color: #66fcf1;
+    text-decoration: none;
+    font-family: 'Orbitron', sans-serif;
+    border-radius: 5px;
+    transition: all 0.3s ease;
+}
+
+.back-to-top:hover {
+    background: #66fcf1;
+    color: #0b0c10;
+    box-shadow: 0 0 15px #66fcf1;
+    transform: translateY(-3px);
+}
